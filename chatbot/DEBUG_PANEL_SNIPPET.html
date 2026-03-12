@@ -1,0 +1,148 @@
+<!-- 
+    Quick Test: Add this to index.html to see system status
+    
+    Replace the <!-- CHATBOT LOAD --> section in index.html with this code
+    to add debugging output at the bottom of the page.
+    
+    Shows which system the chatbot is using and lets you test queries directly.
+-->
+
+<div id="chatbot-debug-panel" style="
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    width: 300px;
+    max-height: 400px;
+    background: #1e1e1e;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 10px;
+    overflow-y: auto;
+    border-radius: 5px;
+    display: none;
+    z-index: 9998;
+    box-shadow: 0 0 10px rgba(0,255,0,0.3);
+" onclick="this.style.display = 'none'">
+    <div style="padding-bottom: 10px; border-bottom: 1px solid #00ff00; margin-bottom: 10px;">
+        <strong>🔍 CHATBOT DEBUG</strong>
+        <span style="float: right; cursor: pointer; color: #ff6666;">[X]</span>
+    </div>
+    <div id="chatbot-debug-content" style="max-height: 350px; overflow-y: auto;"></div>
+</div>
+
+<button id="chatbot-debug-toggle" style="
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    background: #00ff00;
+    color: #000;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 9999;
+" onclick="document.getElementById('chatbot-debug-panel').style.display = 
+    document.getElementById('chatbot-debug-panel').style.display === 'block' ? 'none' : 'block'">
+    🔍 DEBUG
+</button>
+
+<script>
+// Attach to existing chatbot load section
+// This will show debug info as the chatbot loads
+
+(function() {
+    const debugPanel = document.getElementById('chatbot-debug-content');
+    
+    function addDebugLog(message, type = 'info') {
+        const timestamp = new Date().toLocaleTimeString();
+        let color = '#00ff00';
+        if (type === 'error') color = '#ff6666';
+        if (type === 'warn') color = '#ffff00';
+        
+        const line = document.createElement('div');
+        line.style.color = color;
+        line.style.marginBottom = '3px';
+        line.textContent = `[${timestamp}] ${message}`;
+        debugPanel.appendChild(line);
+        debugPanel.scrollTop = debugPanel.scrollHeight;
+    }
+
+    // Intercept console logs
+    const originalLog = console.log;
+    console.log = function(...args) {
+        originalLog.apply(console, args);
+        const message = args.join(' ');
+        
+        // Only show relevant messages
+        if (message.includes('✅') || message.includes('❌') || 
+            message.includes('UNIFIED') || message.includes('SYSTEM') ||
+            message.includes('initialized')) {
+            addDebugLog(message, 'info');
+        }
+    };
+
+    const originalWarn = console.warn;
+    console.warn = function(...args) {
+        originalWarn.apply(console, args);
+        const message = args.join(' ');
+        if (message.includes('UNIFIED') || message.includes('SYSTEM')) {
+            addDebugLog(message, 'warn');
+        }
+    };
+
+    const originalError = console.error;
+    console.error = function(...args) {
+        originalError.apply(console, args);
+        const message = args.join(' ');
+        if (message.includes('UNIFIED') || message.includes('SYSTEM')) {
+            addDebugLog(message, 'error');
+        }
+    };
+
+    // Check status on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        addDebugLog('Page loaded, checking chatbot status...');
+        
+        setTimeout(() => {
+            if (typeof unifiedResponseEngine !== 'undefined') {
+                const status = unifiedResponseEngine.initialized ? '✅ READY' : '❌ NOT READY';
+                addDebugLog(`URE Status: ${status}`);
+                
+                if (!unifiedResponseEngine.initialized) {
+                    addDebugLog('Attempting initialization...', 'warn');
+                    unifiedResponseEngine.retryInit();
+                    addDebugLog(`URE After Retry: ${unifiedResponseEngine.initialized ? '✅' : '❌'}`);
+                }
+            } else {
+                addDebugLog('URE not loaded', 'error');
+            }
+            
+            if (typeof enhancedChatbot !== 'undefined') {
+                addDebugLog(`Enhanced Chatbot: ${enhancedChatbot.isInitialized ? 'READY' : 'NOT READY'}`);
+            }
+        }, 500);
+    });
+
+    // Add test button functionality
+    window.testChatbotQuery = function(query) {
+        addDebugLog(`Testing query: "${query}"`);
+        
+        if (typeof unifiedResponseEngine === 'undefined' || !unifiedResponseEngine.initialized) {
+            addDebugLog('❌ URE not ready for testing', 'error');
+            return;
+        }
+        
+        unifiedResponseEngine.generateResponse(query).then(response => {
+            addDebugLog(`Response type: ${response.responseType}`);
+            addDebugLog(`Confidence: ${(response.confidence * 100).toFixed(1)}%`);
+            addDebugLog(`Content: ${response.content.substring(0, 100)}...`);
+        }).catch(error => {
+            addDebugLog(`Error: ${error.message}`, 'error');
+        });
+    };
+})();
+</script>

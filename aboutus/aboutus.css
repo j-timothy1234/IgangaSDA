@@ -1,0 +1,231 @@
+/* About Us Page Specific Styles */
+
+/* School History */
+.history-content {
+    padding-right: 2rem;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #1E3A8A, #3B82F6);
+    border-radius: 3px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item:before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1E3A8A;
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+}
+
+.timeline-year {
+    color: #1E3A8A;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* History Slideshow */
+.history-slideshow .carousel {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 20px;
+    bottom: 20px;
+    display: inline-block;
+}
+
+.carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(30, 58, 138, 0.5);
+    border: none;
+}
+
+.carousel-indicators button.active {
+    background-color: #1E3A8A;
+}
+
+/* Core Values */
+.value-card {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    border-color: #1E3A8A;
+    box-shadow: 0 15px 35px rgba(30, 58, 138, 0.15) !important;
+}
+
+.value-icon {
+    transition: transform 0.5s ease;
+}
+
+.value-card:hover .value-icon {
+    transform: scale(1.1) rotate(360deg);
+}
+
+/* School Anthem */
+.anthem-card {
+    border: 2px solid #EFF6FF;
+}
+
+.anthem-icon {
+    transition: transform 0.3s ease;
+}
+
+.anthem-card:hover .anthem-icon {
+    transform: scale(1.1);
+}
+
+.anthem-lyrics {
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.anthem-lyrics p {
+    margin-bottom: 1.5rem;
+}
+
+.audio-player {
+    background: #f8f9fa;
+    border-left: 4px solid #1E3A8A !important;
+}
+
+.btn-play {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-bar {
+    background: linear-gradient(to right, #1E3A8A, #3B82F6);
+    transition: width 0.3s ease;
+}
+
+/* Location */
+.location-info .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: #EFF6FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Achievements */
+.achievements .section-title:after {
+    background: white;
+}
+
+.achievement-item {
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.achievement-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+}
+
+.achievement-icon {
+    transition: transform 0.3s ease;
+}
+
+.achievement-item:hover .achievement-icon {
+    transform: scale(1.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .history-content {
+        padding-right: 0;
+        margin-bottom: 3rem;
+    }
+    
+    .timeline {
+        padding-left: 25px;
+    }
+    
+    .timeline-item:before {
+        left: -31px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 100px 0 60px;
+    }
+    
+    .carousel-item img {
+        height: 300px;
+    }
+    
+    .anthem-lyrics {
+        font-size: 1rem;
+    }
+}
+
+/* Animation for timeline items */
+.timeline-item {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideInRight 0.6s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.3s; }
+.timeline-item:nth-child(3) { animation-delay: 0.5s; }
+.timeline-item:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Gallery Preview Section */
+

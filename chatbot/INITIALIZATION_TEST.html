@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unified Response Engine - Initialization Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            background-color: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .section {
+            background-color: #2d2d2d;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #00ff00;
+        }
+        .status {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 3px;
+        }
+        .ready {
+            background-color: #0d4d0d;
+            color: #00ff00;
+        }
+        .failed {
+            background-color: #4d0d0d;
+            color: #ff6666;
+        }
+        .pending {
+            background-color: #4d4d0d;
+            color: #ffff00;
+        }
+        .code {
+            background-color: #000;
+            padding: 10px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        button {
+            background-color: #00ff00;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            border-radius: 3px;
+        }
+        button:hover {
+            background-color: #00cc00;
+        }
+        #output {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔬 Unified Response Engine - Initialization Diagnostic</h1>
+    
+    <div class="section">
+        <h2>Load Sequence</h2>
+        <p>This page loads the chatbot scripts and monitors initialization...</p>
+        <button onclick="testInitialization()">Run Initialization Test</button>
+        <button onclick="testSemanticAnalyzer()">Test Semantic Analyzer</button>
+        <button onclick="testSampleQuery()">Test Query Processing</button>
+        <button onclick="clearOutput()">Clear Output</button>
+    </div>
+
+    <div class="section" id="output"></div>
+
+    <!-- Load scripts in same order as chatbot.html -->
+    <script src="semantic-query-analyzer.js"></script>
+    <script src="page-data-extractor.js"></script>
+    <script src="unified-response-engine.js"></script>
+    <script src="nlp-engine.js"></script>
+    <script src="chatbot-enhanced-integration.js"></script>
+
+    <script>
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let color = '#00ff00';
+            if (type === 'error') color = '#ff6666';
+            if (type === 'warn') color = '#ffff00';
+            
+            const line = document.createElement('div');
+            line.style.color = color;
+            line.textContent = `[${timestamp}] ${message}`;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        function testInitialization() {
+            clearOutput();
+            log('='.repeat(60));
+            log('🔍 TESTING MODULE INITIALIZATION');
+            log('='.repeat(60));
+
+            // Check each module
+            const modules = [
+                { name: 'semanticQueryAnalyzer', type: 'object' },
+                { name: 'pageDataExtractor', type: 'object' },
+                { name: 'nlpEngine', type: 'object' },
+                { name: 'enhancedChatbot', type: 'object' },
+                { name: 'unifiedResponseEngine', type: 'object' }
+            ];
+
+            log('\n📦 Module Availability:');
+            const availability = {};
+            
+            for (const module of modules) {
+                const exists = typeof window[module.name] !== 'undefined';
+                availability[module.name] = exists;
+                const icon = exists ? '✅' : '❌';
+                log(`  ${icon} ${module.name}: ${exists ? 'LOADED' : 'NOT LOADED'}`, exists ? 'info' : 'error');
+            }
+
+            log('\n📊 Component Status:');
+            
+            // Check Unified Response Engine initialization
+            if (availability.unifiedResponseEngine) {
+                const ure = window.unifiedResponseEngine;
+                const initialized = ure.initialized;
+                const semanticConnected = ure.semanticAnalyzer !== null;
+                const extractorConnected = ure.pageExtractor !== null;
+                
+                log(`\n🎯 Unified Response Engine:`, 'info');
+                log(`  Status: ${initialized ? '✅ INITIALIZED' : '❌ NOT INITIALIZED'}`, 
+                    initialized ? 'info' : 'error');
+                log(`  Semantic Analyzer: ${semanticConnected ? '✅ Connected' : '❌ Not connected'}`,
+                    semanticConnected ? 'info' : 'error');
+                log(`  Page Extractor: ${extractorConnected ? '✅ Connected' : '❌ Not connected'}`,
+                    extractorConnected ? 'info' : 'error');
+
+                if (!initialized) {
+                    log('\n⚠️ TRYING MANUAL RETRY:', 'warn');
+                    ure.retryInit();
+                    const retryStatus = ure.initialized;
+                    log(`  Retry result: ${retryStatus ? '✅ NOW INITIALIZED' : '❌ STILL FAILED'}`,
+                        retryStatus ? 'info' : 'error');
+                }
+            } else {
+                log('❌ Unified Response Engine not loaded', 'error');
+            }
+
+            log('\n' + '='.repeat(60));
+        }
+
+        function testSemanticAnalyzer() {
+            clearOutput();
+            log('='.repeat(60));
+            log('🧠 TESTING SEMANTIC ANALYZER');
+            log('='.repeat(60));
+
+            if (typeof semanticQueryAnalyzer === 'undefined') {
+                log('❌ Semantic Query Analyzer not loaded', 'error');
+                return;
+            }
+
+            const testQueries = [
+                'any events at school',
+                'any upcoming events at school',
+                'tell me about academics',
+                'activities page',
+                'what can we do',
+                'who is the principal'
+            ];
+
+            log('\n📝 Testing Query Analysis:');
+            for (const query of testQueries) {
+                log(`\nQuery: "${query}"`);
+                const analysis = semanticQueryAnalyzer.analyzeQuery(query);
+                
+                log(`  Type: ${analysis.queryType}`, analysis.confidence > 0.8 ? 'info' : 'warn');
+                log(`  Confidence: ${(analysis.confidence * 100).toFixed(1)}%`);
+                log(`  Pages: ${analysis.intendedPages.join(', ')}`);
+                log(`  Meaning: ${analysis.semanticMeaning}`);
+                
+                if (analysis.debugInfo.pageExtracted) {
+                    log(`  [DEBUG] Explicit page: ${analysis.debugInfo.pageExtracted}`, 'warn');
+                }
+            }
+
+            log('\n' + '='.repeat(60));
+        }
+
+        function testSampleQuery() {
+            clearOutput();
+            log('='.repeat(60));
+            log('🤖 TESTING FULL RESPONSE GENERATION');
+            log('='.repeat(60));
+
+            const testQuery = 'any events at school';
+            log(`\nProcessing: "${testQuery}"\n`);
+
+            if (typeof unifiedResponseEngine === 'undefined' || !unifiedResponseEngine.initialized) {
+                log('❌ Unified Response Engine not ready', 'error');
+                log('\nTrying to initialize...', 'warn');
+                if (typeof unifiedResponseEngine !== 'undefined') {
+                    unifiedResponseEngine.retryInit();
+                }
+                return;
+            }
+
+            unifiedResponseEngine.generateResponse(testQuery).then(response => {
+                log(`✅ Response Generated`, 'info');
+                log(`\n📊 Response Details:`);
+                log(`  Type: ${response.responseType}`);
+                log(`  Confidence: ${(response.confidence * 100).toFixed(1)}%`);
+                log(`  Content Length: ${response.content.length} chars`);
+                log(`  Sections: ${response.sections.length}`);
+                log(`\n📄 Response Content:`);
+                log(`${response.content}`);
+                
+                if (response.sections.length > 0) {
+                    log(`\n📑 Sections:`);
+                    response.sections.forEach((section, idx) => {
+                        log(`  ${idx + 1}. ${section.heading || 'Unnamed'}`);
+                    });
+                }
+            }).catch(error => {
+                log(`❌ Error generating response: ${error}`, 'error');
+            });
+        }
+
+        // Run initialization test on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded, waiting for scripts...');
+            setTimeout(() => {
+                testInitialization();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

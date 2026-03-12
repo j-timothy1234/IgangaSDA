@@ -1,0 +1,589 @@
+/* Academics Page Specific Styles */
+
+/* Top Performers */
+.student-avatar {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+}
+
+.student-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.student-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.student-card:hover {
+    transform: translateY(-10px);
+    border-color: #1E3A8A;
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2) !important;
+}
+
+.avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 3px solid #1E3A8A;
+}
+
+.avatar-placeholder i {
+    color: #1E3A8A;
+}
+
+.student-aggregate .badge {
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.student-card:hover .student-aggregate .badge {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+}
+
+.achievements .badge {
+    transition: all 0.3s ease;
+}
+
+.student-card:hover .achievements .badge {
+    background: #1E3A8A !important;
+    color: white !important;
+}
+
+.performance-stats {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-left: 4px solid #1E3A8A !important;
+}
+
+.stat-item {
+    padding: 1rem;
+}
+
+.stat-number {
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover .stat-number {
+    transform: scale(1.1);
+}
+
+/* Curriculum */
+.curriculum-card {
+    border: 2px solid #EFF6FF;
+}
+
+.feature-item {
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.feature-item:hover {
+    border-color: #1E3A8A;
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    transition: transform 0.5s ease;
+}
+
+.feature-item:hover .feature-icon {
+    transform: rotate(360deg);
+}
+
+.assessment-type {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+}
+
+.assessment-type:hover {
+    background: #1E3A8A !important;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.assessment-type:hover i {
+    color: white !important;
+}
+
+/* Subjects */
+.accordion-button {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    color: white;
+    font-weight: 600;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    color: white;
+    box-shadow: none;
+}
+
+.accordion-button:after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:hover {
+    transform: translateX(5px);
+}
+
+.accordion-body {
+    background: #f8fafc;
+}
+
+.list-unstyled li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+.list-unstyled li:hover {
+    padding-left: 10px;
+    color: #1E3A8A;
+}
+
+.list-unstyled li i {
+    transition: transform 0.3s ease;
+}
+
+.list-unstyled li:hover i {
+    transform: scale(1.2);
+}
+
+.support-item {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+}
+
+.support-item:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.support-item:hover i {
+    color: white !important;
+}
+
+/* School Calendar */
+.calendar-card {
+    border: 2px solid #EFF6FF;
+}
+
+.table th {
+    background: #1E3A8A;
+    color: white;
+    border-color: #1E3A8A;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #EFF6FF;
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+.holiday-item {
+    transition: all 0.3s ease;
+}
+
+.holiday-item:hover {
+    border-color: #1E3A8A !important;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Assessment Policy */
+.policy-card {
+    border: 2px solid #EFF6FF;
+}
+
+.policy-item {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.policy-item:hover {
+    border-color: #1E3A8A;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.policy-icon {
+    transition: transform 0.5s ease;
+}
+
+.policy-item:hover .policy-icon {
+    transform: rotate(360deg);
+}
+
+.table-bordered {
+    border-color: #E5E7EB;
+}
+
+.table-bordered th {
+    background: #f8fafc;
+    color: #1E3A8A;
+    font-weight: 600;
+}
+
+.report-item {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+}
+
+.report-item:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.report-item:hover i {
+    color: white !important;
+}
+
+.report-icon {
+    transition: transform 0.3s ease;
+}
+
+.report-item:hover .report-icon {
+    transform: scale(1.2);
+}
+
+/* Animation for student cards */
+.student-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.student-card:nth-child(1) { animation-delay: 0.1s; }
+.student-card:nth-child(2) { animation-delay: 0.3s; }
+.student-card:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .student-card {
+        margin-bottom: 2rem;
+    }
+    
+    .feature-item {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 100px 0 60px;
+    }
+    
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+    
+    .accordion-button {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* Print styles for reports */
+@media print {
+    .navbar, .footer, .btn {
+        display: none !important;
+    }
+    
+    .page-header {
+        padding: 0 !important;
+        background: none !important;
+        color: black !important;
+    }
+    
+    .student-card, .curriculum-card, .policy-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}
+
+/* Student Projects Section */
+.student-projects {
+    position: relative;
+}
+
+.project-filters .btn-group {
+    gap: 0.5rem;
+}
+
+.project-filters .btn {
+    border-radius: 20px !important;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.project-filters .btn.active {
+    background: #1E3A8A;
+    color: white;
+    border-color: #1E3A8A;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 58, 138, 0.2);
+}
+
+.project-filters .btn:hover:not(.active) {
+    transform: translateY(-2px);
+    border-color: #1E3A8A;
+}
+
+.project-card {
+    border-radius: 10px !important;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    border-color: #1E3A8A;
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(30, 58, 138, 0.15) !important;
+}
+
+.project-image {
+    position: relative;
+    height: 200px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    overflow: hidden;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.05);
+}
+
+/* Image fallback styling */
+.project-image:has(.project-img[src=""]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-image:has(.project-img[src=""])::before {
+    content: '';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 3rem;
+    color: #1E3A8A;
+    opacity: 0.5;
+}
+
+.project-image[data-category="farming"]:has(.project-img[src=""])::before {
+    content: '\f4d8'; /* fa-seedling */
+}
+
+.project-image[data-category="arts"]:has(.project-img[src=""])::before {
+    content: '\f53f'; /* fa-palette */
+}
+
+.project-image[data-category="environment"]:has(.project-img[src=""])::before {
+    content: '\f2b9'; /* fa-recycle */
+}
+
+.project-image[data-category="health"]:has(.project-img[src=""])::before {
+    content: '\f21e'; /* fa-heartbeat */
+}
+
+.project-image[data-category="community"]:has(.project-img[src=""])::before {
+    content: '\f1bb'; /* fa-tree */
+}
+
+.project-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 0.7rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.project-impact ul li {
+    padding: 0.25rem 0;
+    border-bottom: 1px dashed #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .project-impact ul li {
+    padding-left: 10px;
+    color: #1E3A8A;
+}
+
+.project-impact ul li:before {
+    content: "✓";
+    color: #10B981;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.view-project-details {
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .view-project-details {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.all-projects-cta .btn {
+    transition: all 0.3s ease;
+}
+
+.all-projects-cta .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+}
+
+.projects-stats {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-left: 4px solid #1E3A8A !important;
+}
+
+.projects-stats .stat-item {
+    padding: 1rem;
+}
+
+.projects-stats .stat-number {
+    transition: all 0.3s ease;
+}
+
+.projects-stats .stat-item:hover .stat-number {
+    transform: scale(1.1);
+}
+
+/* Project Category Badge Colors */
+.badge.bg-success { background-color: #10B981 !important; }
+.badge.bg-warning { background-color: #F59E0B !important; color: #000 !important; }
+.badge.bg-info { background-color: #0EA5E9 !important; }
+.badge.bg-danger { background-color: #EF4444 !important; }
+.badge.bg-primary { background-color: #1E3A8A !important; }
+
+/* Modal image styles */
+.project-modal-img-container {
+    height: 150px;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.project-modal-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-modal-img-container:hover img {
+    transform: scale(1.05);
+}
+
+/* Animation for project cards */
+.project-item {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.project-item:nth-child(1) { animation-delay: 0.1s; }
+.project-item:nth-child(2) { animation-delay: 0.2s; }
+.project-item:nth-child(3) { animation-delay: 0.3s; }
+.project-item:nth-child(4) { animation-delay: 0.4s; }
+.project-item:nth-child(5) { animation-delay: 0.5s; }
+.project-item:nth-child(6) { animation-delay: 0.6s; }
+.project-item:nth-child(7) { animation-delay: 0.7s; }
+.project-item:nth-child(8) { animation-delay: 0.8s; }
+.project-item:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .project-filters .btn-group {
+        justify-content: center;
+    }
+    
+    .project-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-filters .btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+        margin: 0.25rem;
+    }
+    
+    .project-image {
+        height: 180px;
+    }
+    
+    .project-badge {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .project-item {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto 1.5rem;
+    }
+    
+    .project-image {
+        height: 160px;
+    }
+    
+    .projects-stats .stat-item {
+        margin-bottom: 1.5rem;
+    }
+}

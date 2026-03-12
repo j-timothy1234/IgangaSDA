@@ -1,0 +1,382 @@
+/* Homepage Specific Styles */
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: -80px;
+    padding-top: 80px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-image 1s ease-in-out;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    /* background: linear-gradient(rgba(30, 58, 138, 0.4), rgba(30, 58, 138, 0.4)); */
+    
+    z-index: 1;
+}
+
+.hero-section > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.min-vh-80 {
+    min-height: 80vh;
+}
+
+/* School Info Banner */
+.bg-light-blue {
+    background-color: #EFF6FF !important;
+}
+
+.info-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #E5E7EB;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.info-icon {
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover .info-icon {
+    transform: scale(1.1);
+}
+
+/* Quick Links */
+.quick-link-card .card {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB !important;
+}
+
+.quick-link-card:hover .card {
+    transform: translateY(-10px);
+    border-color: #1E3A8A !important;
+    box-shadow: 0 10px 30px rgba(30, 58, 138, 0.15) !important;
+}
+
+.quick-link-icon i {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: transform 0.3s ease;
+}
+
+.quick-link-card:hover .quick-link-icon i {
+    transform: scale(1.1);
+}
+
+/* School Life */
+.life-card {
+    padding: 2rem 1rem;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.life-card:hover {
+    background-color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.life-icon {
+    transition: transform 0.3s ease;
+}
+
+.life-card:hover .life-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* News & Events */
+.news-card {
+    overflow: hidden;
+}
+
+.news-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.events-calendar {
+    border-left: 4px solid #1E3A8A !important;
+}
+
+.event-date {
+    min-width: 60px;
+}
+
+/* Fees Section */
+.fees-card {
+    transition: transform 0.3s ease;
+}
+
+.fees-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Stats Section */
+.stat-item {
+    padding: 1rem;
+}
+
+.stat-item h2 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .life-card, .info-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Animation Delays */
+.fade-in-up {
+    animation-delay: calc(var(--item-index, 0) * 0.1s);
+}
+
+/* Facilities Section */
+.facilities-section {
+    position: relative;
+}
+
+.facilities-slider {
+    position: relative;
+    padding: 0 50px;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: white;
+    border: 2px solid #1E3A8A;
+    border-radius: 50%;
+    color: #1E3A8A;
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-btn:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
+
+.slider-container {
+    overflow: hidden;
+    border-radius: 15px;
+    padding: 10px 0;
+}
+
+.slider-track {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.5s ease;
+}
+
+.facility-card {
+    flex: 0 0 calc(33.333% - 17px);
+    min-width: 300px;
+}
+
+.facility-card .card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.facility-card .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+.facility-card .card-img-top {
+    height: 200px;
+    overflow: hidden;
+}
+
+.facility-card .card-img-top img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.facility-card .card:hover .card-img-top img {
+    transform: scale(1.05);
+}
+
+.facility-card .card-title {
+    color: #1E3A8A;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.facility-card .card-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 3px;
+    background: #3B82F6;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.slider-dot.active {
+    background: #1E3A8A;
+    transform: scale(1.2);
+}
+
+.slider-dot:hover {
+    background: #94A3B8;
+}
+
+.facilities-stats .stat-item {
+    padding: 1rem;
+}
+
+.facilities-stats .stat-number {
+    transition: all 0.3s ease;
+}
+
+.facilities-stats .stat-item:hover .stat-number {
+    transform: scale(1.1);
+}
+
+/* Responsive adjustments for facilities slider */
+@media (max-width: 1200px) {
+    .facility-card {
+        flex: 0 0 calc(50% - 13px);
+    }
+}
+
+@media (max-width: 768px) {
+    .facilities-slider {
+        padding: 0 40px;
+    }
+    
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .facility-card {
+        flex: 0 0 calc(100% - 10px);
+    }
+    
+    .facility-card .card-img-top {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .facilities-slider {
+        padding: 0 35px;
+    }
+    
+    .slider-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .facility-card {
+        min-width: 280px;
+    }
+    
+    .facility-card .card-img-top {
+        height: 160px;
+    }
+}
+
+/* Animation for facility cards */
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.facility-card {
+    animation: fadeInCard 0.6s ease forwards;
+}
+
+/* Stagger animation for cards */
+.facility-card:nth-child(1) { animation-delay: 0.1s; }
+.facility-card:nth-child(2) { animation-delay: 0.2s; }
+.facility-card:nth-child(3) { animation-delay: 0.3s; }
+.facility-card:nth-child(4) { animation-delay: 0.4s; }
+.facility-card:nth-child(5) { animation-delay: 0.5s; }
+.facility-card:nth-child(6) { animation-delay: 0.6s; }
+.facility-card:nth-child(7) { animation-delay: 0.7s; }
+.facility-card:nth-child(8) { animation-delay: 0.8s; }
+.facility-card:nth-child(9) { animation-delay: 0.9s; }
+/* .facility-card:nth-child(10) { animation-delay: 1s; } */

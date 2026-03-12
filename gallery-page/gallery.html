@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Iganga SDA Primary School</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../assets/css/global.css">
+    
+    <!-- Navigation Styles -->
+    <link rel="stylesheet" href="../includes/nav.css">
+    
+    <!-- Gallery Specific Styles -->
+    <link rel="stylesheet" href="gallery.css">
+    
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico.jpg">
+
+</head>
+
+<body>
+
+    <!-- Navigation will be loaded here -->
+    <div id="navbar-container"></div>
+    
+    <!-- Page Header -->
+    <section class="page-header" style="background-image: url('./images/school-compund/gallery-banner.jpg');">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center text-white">
+                    <h1 class="mb-3">Gallery</h1>
+                    <p class="lead">Explore the moments, achievements, and beautiful memories of our school</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- School Compound Section -->
+    <section class="gallery-section py-5">
+
+        <div class="container">
+
+            <h2 class="section-title text-center mb-2">School Compound</h2>
+            <p class="lead text-center text-muted mb-5">Have a glance on the school</p>
+            
+            <div class="row g-4" id="schoolCompoundGrid">
+                <!-- Gallery cards will be populated here -->
+            </div>
+
+        </div>
+
+    </section>
+    
+    <!-- Events Section -->
+    <section class="gallery-section py-5 bg-light">
+
+        <div class="container">
+
+            <h2 class="section-title text-center mb-2">Events</h2>
+            <p class="lead text-center text-muted mb-5">Memorable events and celebrations at our school</p>
+            
+            <div class="row g-4" id="eventsGrid">
+                <!-- Gallery cards will be populated here -->
+            </div>
+
+        </div>
+
+    </section>
+    
+    <!-- Classes Section -->
+    <section class="gallery-section py-5">
+
+        <div class="container">
+
+            <h2 class="section-title text-center mb-2">Classes</h2>
+            <p class="lead text-center text-muted mb-5">Learning moments across our classrooms</p>
+            
+            <div class="row g-4" id="classesGrid">
+                <!-- Gallery cards will be populated here -->
+            </div>
+
+        </div>
+
+    </section>
+    
+    <!-- Lightbox Modal for Image Preview -->
+    <div class="modal fade" id="imageLightbox" tabindex="-1" aria-labelledby="imageLightboxLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+
+            <div class="modal-content bg-dark">
+
+                <div class="modal-header bg-dark border-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body d-flex align-items-center justify-content-center">
+                    <img id="lightboxImage" src="" alt="Gallery Image" class="img-fluid" style="max-height: 90vh; object-fit: contain;">
+                </div>
+
+                <div class="modal-footer bg-dark border-0">
+                    <p id="imageDescription" class="text-white w-100 mb-0"></p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Global JS -->
+    <script src="../assets/js/global.js"></script>
+    
+    <!-- Load Navigation -->
+    <script>
+        // Load navigation
+        fetch('../includes/nav.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                // Load nav JS after HTML is inserted
+                const navScript = document.createElement('script');
+                navScript.src = '../includes/nav.js';
+                document.body.appendChild(navScript);
+            });
+
+        // Load chatbot
+        fetch('../chatbot/chatbot.html')
+            .then(response => response.text())
+            .then(data => {
+                // Insert chatbot HTML at the end of body
+                document.body.insertAdjacentHTML('beforeend', data);
+                // Load chatbot CSS
+                const chatbotCSS = document.createElement('link');
+                chatbotCSS.rel = 'stylesheet';
+                chatbotCSS.href = '../chatbot/chatbot.css';
+                document.head.appendChild(chatbotCSS);
+                // Load advanced knowledge base (MUST be first - before data and js)
+                const advancedKBScript = document.createElement('script');
+                advancedKBScript.src = '../chatbot/advanced-knowledge-base.js';
+                document.body.appendChild(advancedKBScript);
+                // Load chatbot data (MUST be before chatbot.js)
+                advancedKBScript.onload = () => {
+                    const chatbotDataScript = document.createElement('script');
+                    chatbotDataScript.src = '../chatbot/chatbot-data.js';
+                    document.body.appendChild(chatbotDataScript);
+                    // Load enhanced integration (MUST be before chatbot.js)
+                    chatbotDataScript.onload = () => {
+                        const enhancedIntegrationScript = document.createElement('script');
+                        enhancedIntegrationScript.src = '../chatbot/chatbot-enhanced-integration.js';
+                        document.body.appendChild(enhancedIntegrationScript);
+                        // Finally load chatbot JS
+                        enhancedIntegrationScript.onload = () => {
+                            const chatbotScript = document.createElement('script');
+                            chatbotScript.src = '../chatbot/chatbot.js';
+                            document.body.appendChild(chatbotScript);
+                        };
+                    };
+                };
+            })
+            .catch(error => console.error('Error loading chatbot:', error));
+    </script>
+    
+    <!-- Gallery Specific JS -->
+    <script src="gallery.js"></script>
+
+</body>
+
+</html>

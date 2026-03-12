@@ -1,0 +1,134 @@
+<!-- 
+    Iganga SDA School Chatbot Interface
+    
+    This HTML file contains the chatbot UI structure.
+    It's loaded on all pages using the fetch method (similar to nav and footer).
+    
+    Components:
+    - Floating button icon to open/close the chatbot
+    - Chat container with messages display area
+    - Input field for user messages
+    - Header with controls
+    
+    Styles are loaded from chatbot.css
+    Logic is handled by chatbot.js and chatbot-data.js
+-->
+
+<!-- Chatbot Floating Icon Button -->
+<div id="chatbot-icon" role="button" tabindex="0" aria-label="Open School Chatbot" title="Chat with us!">
+    <i class="fas fa-comments"></i>
+</div>
+
+<!-- Main Chatbot Container -->
+<div id="chatbot-container" role="dialog" aria-labelledby="chatbot-header-title" aria-hidden="true">
+    
+    <!-- Chatbot Header Section -->
+    <div id="chatbot-header" class="chatbot-header">
+
+        <h2 id="chatbot-header-title" class="chatbot-header-title">
+            <i class="fas fa-headset me-2" style="color: white;"></i>School Assistant
+        </h2>
+
+        <div class="chatbot-header-controls">
+
+            <button id="chatbot-minimize-btn" class="chatbot-header-btn" 
+                    aria-label="Minimize chatbot" title="Minimize">
+                <i class="fas fa-minus"></i>
+            </button>
+
+            <button id="chatbot-close-btn" class="chatbot-header-btn" 
+                    aria-label="Close chatbot" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Messages Display Area -->
+    <!-- This container holds all chat messages and scrolls to show message history -->
+    <div id="chatbot-messages" role="log" aria-live="polite" aria-label="Chat messages">
+        <!-- Messages will be dynamically added here by JavaScript -->
+    </div>
+
+    <!-- Input Area -->
+    <!-- This section allows users to type and send messages -->
+    <div id="chatbot-input-container">
+
+        <textarea id="chatbot-input" placeholder="Type your question..." 
+            aria-label="Message input field" rows="1"></textarea>
+
+        <button id="chatbot-send-btn" aria-label="Send message" 
+            title="Send message (Enter)"><i class="fas fa-paper-plane"></i>
+        </button>
+        
+    </div>
+
+</div>
+
+<!-- 
+
+    Note: This HTML file should be included in all pages using:
+    
+    <script>
+        fetch('../chatbot/chatbot.html')
+            .then(response => response.text())
+            .then(data => {
+                document.body.insertAdjacentHTML('beforeend', data);
+                // Load chatbot scripts in the correct order
+                
+                // CORE SEMANTIC UNDERSTANDING (NEW)
+                // 1. Semantic Query Analyzer (understands user intent semantically)
+                const semanticAnalyzerScript = document.createElement('script');
+                semanticAnalyzerScript.src = '../chatbot/semantic-query-analyzer.js';
+                document.head.appendChild(semanticAnalyzerScript);
+                
+                // 2. Page Data Extractor (gathers all information from pages)
+                const pageExtractorScript = document.createElement('script');
+                pageExtractorScript.src = '../chatbot/page-data-extractor.js';
+                document.head.appendChild(pageExtractorScript);
+                
+                // 3. Unified Response Engine (coordinates semantic understanding with data extraction)
+                const responseEngineScript = document.createElement('script');
+                responseEngineScript.src = '../chatbot/unified-response-engine.js';
+                document.head.appendChild(responseEngineScript);
+                
+                // LEGACY MODULES (kept for reference)
+                // 4. Advanced NLP Engine (foundation for intent detection)
+                const nlpScript = document.createElement('script');
+                nlpScript.src = '../chatbot/nlp-engine.js';
+                document.head.appendChild(nlpScript);
+                
+                // 5. Semantic Entity Extractor (for named entity recognition)
+                const entityScript = document.createElement('script');
+                entityScript.src = '../chatbot/semantic-entity-extractor.js';
+                document.head.appendChild(entityScript);
+                
+                // 6. Advanced Knowledge Base (for dynamic content extraction)
+                const kbScript = document.createElement('script');
+                kbScript.src = '../chatbot/advanced-knowledge-base.js';
+                document.head.appendChild(kbScript);
+                
+                // 7. Static knowledge base (fallback)
+                const dataScript = document.createElement('script');
+                dataScript.src = '../chatbot/chatbot-data.js';
+                document.head.appendChild(dataScript);
+                
+                // 8. Enhanced integration (uses NLP + KB)
+                const enhancedScript = document.createElement('script');
+                enhancedScript.src = '../chatbot/chatbot-enhanced-integration.js';
+                document.head.appendChild(enhancedScript);
+                
+                // 9. Main chatbot UI (depends on all above)
+                const chatbotScript = document.createElement('script');
+                chatbotScript.src = '../chatbot/chatbot.js';
+                document.head.appendChild(chatbotScript);
+                
+                // Load stylesheet
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = '../chatbot/chatbot.css';
+                document.head.appendChild(link);
+            })
+            .catch(error => console.error('Error loading chatbot:', error));
+    </script>

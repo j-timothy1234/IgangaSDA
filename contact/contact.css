@@ -1,0 +1,434 @@
+/* Contact Page Specific Styles */
+
+/* Page Header */
+.page-header {
+    padding: 120px 0 80px;
+    margin-top: -80px;
+}
+
+/* Contact Main Section */
+.contact-form-card {
+    border-radius: 10px !important;
+    border: 2px solid #EFF6FF;
+}
+
+.contact-form-card .card-header {
+    border-top-left-radius: 10px !important;
+    border-top-right-radius: 10px !important;
+}
+
+.form-control, .form-select {
+    border: 1px solid #E5E7EB;
+    transition: all 0.3s ease;
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #1E3A8A;
+    box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #374151;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.btn-primary {
+    transition: all 0.3s ease;
+    padding: 0.75rem 1.5rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+}
+
+.contact-details-card {
+    border-radius: 10px !important;
+    border: 2px solid #EFF6FF;
+}
+
+.contact-item {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: #EFF6FF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon i {
+    color: #1E3A8A;
+}
+
+.emergency-contact .alert {
+    border-left: 4px solid #f59e0b;
+}
+
+.emergency-contact .alert i {
+    color: #f59e0b;
+}
+
+/* Departments Section */
+.dept-card {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.dept-card:hover {
+    border-color: #1E3A8A;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15) !important;
+}
+
+.dept-icon {
+    transition: transform 0.5s ease;
+}
+
+.dept-card:hover .dept-icon {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.dept-contact p {
+    transition: all 0.3s ease;
+}
+
+.dept-card:hover .dept-contact p {
+    color: #1E3A8A !important;
+    transform: translateX(5px);
+}
+
+.dept-contact-btn {
+    transition: all 0.3s ease;
+}
+
+.dept-card:hover .dept-contact-btn {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.small-dept {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB !important;
+}
+
+.small-dept:hover {
+    border-color: #1E3A8A !important;
+    background: #EFF6FF;
+    transform: translateY(-3px);
+}
+
+.small-dept i {
+    transition: transform 0.3s ease;
+}
+
+.small-dept:hover i {
+    transform: scale(1.2);
+}
+
+/* Map Section */
+.map-card {
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+.map-placeholder {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.map-placeholder:hover {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    transform: scale(1.01);
+}
+
+.placeholder-content i {
+    transition: transform 0.5s ease;
+}
+
+.map-placeholder:hover .placeholder-content i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.coord-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+.map-placeholder:hover .coord-item {
+    border-color: #1E3A8A;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#openGoogleMaps, #getDirections {
+    transition: all 0.3s ease;
+}
+
+#openGoogleMaps:hover, #getDirections:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.transport-item {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+}
+
+.transport-item:hover {
+    border-color: #1E3A8A;
+    background: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.transport-item i {
+    transition: transform 0.3s ease;
+}
+
+.transport-item:hover i {
+    transform: scale(1.2);
+}
+
+/* FAQ Section */
+.accordion-button {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    color: #1E3A8A;
+    font-weight: 600;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+}
+
+.accordion-button:not(.collapsed) {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    color: white;
+    box-shadow: none;
+}
+
+.accordion-button:after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231E3A8A'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:not(.collapsed):after {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:hover {
+    transform: translateX(5px);
+    border-color: #1E3A8A;
+}
+
+.accordion-body {
+    background: #f8fafc;
+    border-left: 3px solid #1E3A8A;
+}
+
+#quickContact {
+    transition: all 0.3s ease;
+}
+
+#quickContact:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Social Media Section */
+.social-icon {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1E3A8A;
+    transition: all 0.3s ease;
+    width: 80px;
+}
+
+.social-icon i {
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.social-icon span {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: #3B82F6;
+}
+
+.social-icon:hover i {
+    transform: scale(1.2);
+}
+
+.newsletter-card {
+    border-left: 4px solid #1E3A8A !important;
+}
+
+.newsletter-card .input-group .btn {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.newsletter-card .form-check-input:checked {
+    background-color: #1E3A8A;
+    border-color: #1E3A8A;
+}
+
+/* Animations */
+.contact-form-card, .contact-details-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.contact-form-card {
+    animation-delay: 0.1s;
+}
+
+.contact-details-card {
+    animation-delay: 0.3s;
+}
+
+.dept-card:nth-child(1) { animation-delay: 0.1s; }
+.dept-card:nth-child(2) { animation-delay: 0.2s; }
+.dept-card:nth-child(3) { animation-delay: 0.3s; }
+
+.map-card {
+    animation: fadeInUp 0.6s ease forwards;
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .contact-form-card, .contact-details-card {
+        margin-bottom: 2rem;
+    }
+    
+    .dept-card {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 100px 0 60px;
+    }
+    
+    .contact-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .contact-icon i {
+        font-size: 1.25rem;
+    }
+    
+    .social-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .social-icon {
+        width: 70px;
+    }
+    
+    .accordion-button {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+    
+    .map-actions .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        margin: 0 auto 1rem;
+    }
+    
+    .small-dept {
+        margin-bottom: 1rem;
+    }
+    
+    .transport-item {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .footer, .btn, .social-section, .map-actions, .dept-action, #quickContact {
+        display: none !important;
+    }
+    
+    .page-header {
+        padding: 0 !important;
+        background: none !important;
+        color: black !important;
+    }
+    
+    .contact-form-card, .contact-details-card, .dept-card, .map-card, .transport-info {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    .accordion-button {
+        background: none !important;
+        color: black !important;
+    }
+    
+    .accordion-collapse {
+        display: block !important;
+    }
+}
+
+/* Gallery Preview Section */
+

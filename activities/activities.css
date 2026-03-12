@@ -1,0 +1,367 @@
+/* Activities Page Specific Styles */
+
+/* Page Header */
+.page-header {
+    padding: 120px 0 80px;
+    margin-top: -80px;
+}
+
+/* Clubs Section */
+.club-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.club-card:hover {
+    transform: translateY(-10px);
+    border-color: #1E3A8A;
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2) !important;
+}
+
+.club-icon {
+    transition: all 0.3s ease;
+    border-top-left-radius: 0.375rem;
+    border-top-right-radius: 0.375rem;
+}
+
+.club-card:hover .club-icon {
+    background: linear-gradient(135deg, #3B82F6 0%, #1E3A8A 100%) !important;
+}
+
+.club-icon i {
+    transition: transform 0.5s ease;
+}
+
+.club-card:hover .club-icon i {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.club-details {
+    border-top: 1px dashed #E5E7EB;
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.view-club-details {
+    transition: all 0.3s ease;
+}
+
+.club-card:hover .view-club-details {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.small-club {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB !important;
+}
+
+.small-club:hover {
+    border-color: #1E3A8A !important;
+    background: #EFF6FF;
+    transform: translateY(-5px);
+}
+
+.small-club i {
+    transition: transform 0.3s ease;
+}
+
+.small-club:hover i {
+    transform: scale(1.2);
+}
+
+/* Music, Dance & Drama */
+.activity-item {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.activity-item:hover {
+    border-color: #1E3A8A;
+    background: white;
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.activity-icon {
+    transition: transform 0.3s ease;
+}
+
+.activity-item:hover .activity-icon {
+    transform: scale(1.2);
+}
+
+.mdd-highlights .badge {
+    transition: all 0.3s ease;
+}
+
+.mdd-highlights .badge:hover {
+    transform: translateY(-2px);
+}
+
+.mdd-gallery img {
+    transition: all 0.3s ease;
+    height: 150px;
+    object-fit: cover;
+}
+
+.mdd-gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+#viewMDDGallery {
+    transition: all 0.3s ease;
+}
+
+#viewMDDGallery:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Sports Section */
+.sport-card {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.sport-card:hover {
+    transform: translateY(-10px);
+    border-color: #1E3A8A;
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2) !important;
+}
+
+.sport-header {
+    transition: all 0.3s ease;
+}
+
+.sport-card:hover .sport-header {
+    background: linear-gradient(135deg, #3B82F6 0%, #1E3A8A 100%) !important;
+}
+
+.sport-header i {
+    transition: transform 0.5s ease;
+}
+
+.sport-card:hover .sport-header i {
+    transform: scale(1.2) rotate(360deg);
+}
+
+.sport-info .badge {
+    transition: all 0.3s ease;
+}
+
+.sport-card:hover .sport-info .badge {
+    transform: translateY(-2px);
+}
+
+.achievements ul li {
+    padding: 0.25rem 0;
+    border-bottom: 1px dashed #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+.sport-card:hover .achievements ul li {
+    padding-left: 10px;
+    color: #1E3A8A;
+}
+
+.other-sport {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+}
+
+.other-sport:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-5px);
+    border-color: #1E3A8A;
+}
+
+.other-sport:hover i {
+    color: white !important;
+}
+
+.other-sport i {
+    transition: transform 0.3s ease;
+}
+
+.other-sport:hover i {
+    transform: scale(1.2);
+}
+
+/* Trophies & Awards */
+.trophy-item {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB;
+}
+
+.trophy-item:hover {
+    border-color: #1E3A8A;
+    background: #EFF6FF;
+    transform: translateY(-5px);
+}
+
+.trophy-icon {
+    transition: transform 0.5s ease;
+}
+
+.trophy-item:hover .trophy-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.awards-carousel .carousel {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-item img {
+    height: 300px;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 20px;
+    bottom: 20px;
+    display: inline-block;
+}
+
+.carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(30, 58, 138, 0.5);
+    border: none;
+}
+
+.carousel-indicators button.active {
+    background-color: #1E3A8A;
+}
+
+.event-item {
+    transition: all 0.3s ease;
+    border: 1px solid #E5E7EB !important;
+}
+
+.event-item:hover {
+    border-color: #1E3A8A !important;
+    background: #EFF6FF;
+    transform: translateY(-5px);
+}
+
+/* Join CTA */
+.join-cta .btn-light {
+    transition: all 0.3s ease;
+}
+
+.join-cta .btn-light:hover {
+    background: #1E3A8A;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Animations */
+.club-card, .sport-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.club-card:nth-child(1) { animation-delay: 0.1s; }
+.club-card:nth-child(2) { animation-delay: 0.3s; }
+.club-card:nth-child(3) { animation-delay: 0.5s; }
+.club-card:nth-child(4) { animation-delay: 0.7s; }
+
+.sport-card:nth-child(1) { animation-delay: 0.2s; }
+.sport-card:nth-child(2) { animation-delay: 0.4s; }
+.sport-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .club-card, .sport-card {
+        margin-bottom: 2rem;
+    }
+    
+    .mdd-content {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 100px 0 60px;
+    }
+    
+    .club-icon, .sport-header {
+        padding: 2rem 0;
+    }
+    
+    .carousel-item img {
+        height: 250px;
+    }
+    
+    .other-sport {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .other-sport i {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .mdd-gallery img {
+        height: 120px;
+    }
+    
+    .carousel-item img {
+        height: 200px;
+    }
+    
+    .event-item {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar, .footer, .btn, .view-club-details, .carousel-controls {
+        display: none !important;
+    }
+    
+    .page-header {
+        padding: 0 !important;
+        background: none !important;
+        color: black !important;
+    }
+    
+    .club-card, .sport-card, .trophy-display, .awards-gallery {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    .carousel-item {
+        display: block !important;
+        opacity: 1 !important;
+    }
+    
+    .carousel-inner {
+        transform: none !important;
+    }
+}
+
+/* Gallery Preview Section */
+
